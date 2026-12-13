@@ -1,0 +1,115 @@
+/* ==========================================
+   PALETA PASTELERÍA MIL SABORES (CAFÉ + CREMA + VAINILLA)
+   ========================================== */
+
+:root {
+  --pasteleria-crema: #fff9f0;      /* Fondo crema muy suave */
+  --pasteleria-vainilla: #f7e6c4;   /* Amarillo vainilla claro para tarjetas/filtros */
+  --pasteleria-caramelo: #c89b6e;   /* Café claro / caramelo cálido */
+  --pasteleria-chocolate: #5c3a21;  /* Café chocolate principal */
+  --pasteleria-cacao: #3e2615;      /* Café oscuro para hover y navbar */
+  --pasteleria-dorado: #e6b85c;     /* Acento amarillo miel/dorado */
+}
+
+/* Fondo general crema cálido */
+body,
+.bg-light {
+  background-color: var(--pasteleria-crema) !important;
+}
+
+/* 1. Navbar en café chocolate cálido con borde inferior dorado */
+.navbar-sakura {
+  background-color: var(--pasteleria-chocolate) !important;
+  border-bottom: 3px solid var(--pasteleria-dorado);
+}
+
+/* Botón de Carrito en el Navbar (amarillo vainilla/miel con texto café oscuro para alto contraste) */
+.btn-carrito-matcha {
+  background-color: var(--pasteleria-dorado) !important;
+  border-color: var(--pasteleria-dorado) !important;
+  color: var(--pasteleria-cacao) !important;
+}
+
+.btn-carrito-matcha:hover {
+  background-color: #d9a745 !important;
+  border-color: #d9a745 !important;
+  color: var(--pasteleria-cacao) !important;
+}
+
+/* Clases de apoyo */
+.bg-sakura {
+  background-color: var(--pasteleria-chocolate) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-sakura {
+  color: var(--pasteleria-chocolate) !important;
+  border-color: var(--pasteleria-chocolate) !important;
+}
+
+.btn-outline-sakura:hover {
+  background-color: var(--pasteleria-chocolate) !important;
+  color: #ffffff !important;
+}
+
+.text-sakura {
+  color: var(--pasteleria-chocolate) !important;
+}
+
+/* ==========================================
+   2. PALETA CAFÉ CHOCOLATE Y CREMA EN EL RESTO DE LA PÁGINA
+   ========================================== */
+
+/* Textos, títulos y precios que usaban text-danger */
+.text-danger {
+  color: var(--pasteleria-chocolate) !important;
+}
+
+/* Botones principales que usaban btn-danger */
+.btn-danger {
+  background-color: var(--pasteleria-chocolate) !important;
+  border-color: var(--pasteleria-chocolate) !important;
+  color: #fff9f0 !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+  background-color: var(--pasteleria-cacao) !important;
+  border-color: var(--pasteleria-cacao) !important;
+  color: #fff9f0 !important;
+}
+
+/* Botones de contorno que usaban btn-outline-danger */
+.btn-outline-danger {
+  color: var(--pasteleria-chocolate) !important;
+  border-color: var(--pasteleria-caramelo) !important;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:active {
+  background-color: var(--pasteleria-caramelo) !important;
+  border-color: var(--pasteleria-caramelo) !important;
+  color: #ffffff !important;
+}
+
+/* Badges y etiquetas que usaban bg-danger */
+.bg-danger {
+  background-color: var(--pasteleria-caramelo) !important;
+  color: #ffffff !important;
+}
+
+/* Tarjetas y contenedores suaves con toque vainilla */
+.card {
+  border-color: #eedcc2 !important;
+}
+
+footer.bg-dark {
+  background-color: var(--pasteleria-cacao) !important;
+  border-top: 3px solid var(--pasteleria-dorado);
+}
+
+/* Invertir el logo café oscuro a blanco crema en la barra superior */
+.navbar-sakura .navbar-brand img {
+  filter: brightness(0) invert(0.95);
+}
