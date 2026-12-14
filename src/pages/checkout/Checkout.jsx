@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { api, getUsuarioActivo } from '../../services/api';
+import { api, getUsuarioActivo, actualizarUsuarioActivo } from '../../services/api';
 
 export function Checkout({ carrito, alVaciarCarrito }) {
   const navigate = useNavigate();
@@ -17,6 +17,8 @@ export function Checkout({ carrito, alVaciarCarrito }) {
   const [indicaciones, setIndicaciones] = useState('');
   const [errorPago, setErrorPago] = useState('');
   const [procesando, setProcesando] = useState(false);
+
+  const esUsuarioRegistrado = idUsuario !== null;
 
   useEffect(() => {
     const usuario = getUsuarioActivo();
@@ -60,6 +62,11 @@ export function Checkout({ carrito, alVaciarCarrito }) {
       };
 
       const boletaCreada = await api.crearBoleta(payload);
+
+      if (esUsuarioRegistrado) {
+        actualizarUsuarioActivo({ calle, departamento, region, comuna });
+      }
+
       localStorage.setItem('sakura_ultima_orden', JSON.stringify(boletaCreada));
       alVaciarCarrito();
       navigate('/pago-exitoso');
@@ -136,28 +143,64 @@ export function Checkout({ carrito, alVaciarCarrito }) {
 
             <form onSubmit={handlePagar}>
               <div className="mb-4">
-                <h5 className="fw-bold mb-1 text-danger">Información del cliente</h5>
-                <p className="text-muted small mb-3">Completa la siguiente información</p>
+                <div className="d-flex align-items-center gap-2 mb-1">
+                  <h5 className="fw-bold mb-0 text-danger">Información del cliente</h5>
+                  {esUsuarioRegistrado && (
+                    <span className="badge bg-secondary-subtle text-secondary border">
+                      <i className="bi bi-lock-fill me-1"></i>Cuenta verificada
+                    </span>
+                  )}
+                </div>
+                <p className="text-muted small mb-3">
+                  {esUsuarioRegistrado
+                    ? 'Tus datos personales están vinculados a tu cuenta registrada'
+                    : 'Completa la siguiente información'}
+                </p>
 
                 <div className="row g-3">
                   <div className="col-12 col-md-6">
                     <label className="form-label small text-muted fw-semibold">Nombre*</label>
-                    <input type="text" className="form-control" required value={nombre} onChange={(e) => setNombre(e.target.value)} />
+                    <input
+                      type="text"
+                      className={`form-control ${esUsuarioRegistrado ? 'bg-light text-muted' : ''}`}
+                      required
+                      readOnly={esUsuarioRegistrado}
+                      value={nombre}
+                      onChange={(e) => !esUsuarioRegistrado && setNombre(e.target.value)}
+                    />
                   </div>
                   <div className="col-12 col-md-6">
                     <label className="form-label small text-muted fw-semibold">Apellidos*</label>
-                    <input type="text" className="form-control" required value={apellidos} onChange={(e) => setApellidos(e.target.value)} />
+                    <input
+                      type="text"
+                      className={`form-control ${esUsuarioRegistrado ? 'bg-light text-muted' : ''}`}
+                      required
+                      readOnly={esUsuarioRegistrado}
+                      value={apellidos}
+                      onChange={(e) => !esUsuarioRegistrado && setApellidos(e.target.value)}
+                    />
                   </div>
                   <div className="col-12">
                     <label className="form-label small text-muted fw-semibold">Correo*</label>
-                    <input type="email" className="form-control" required value={correo} onChange={(e) => setCorreo(e.target.value)} />
+                    <input
+                      type="email"
+                      className={`form-control ${esUsuarioRegistrado ? 'bg-light text-muted' : ''}`}
+                      required
+                      readOnly={esUsuarioRegistrado}
+                      value={correo}
+                      onChange={(e) => !esUsuarioRegistrado && setCorreo(e.target.value)}
+                    />
                   </div>
                 </div>
               </div>
 
               <div className="mb-4">
                 <h5 className="fw-bold mb-1 text-danger">Dirección de entrega de los productos</h5>
-                <p className="text-muted small mb-3">Ingrese dirección de forma detallada</p>
+                <p className="text-muted small mb-3">
+                  {esUsuarioRegistrado
+                    ? 'Esta dirección se guardará automáticamente para tus próximas compras'
+                    : 'Ingrese dirección de forma detallada'}
+                </p>
 
                 <div className="row g-3 mb-3">
                   <div className="col-12 col-md-8">

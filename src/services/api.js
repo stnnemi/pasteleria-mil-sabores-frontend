@@ -13,6 +13,14 @@ export function saveSession(token, usuario) {
   window.dispatchEvent(new Event('sakura_auth_change'));
 }
 
+export function actualizarUsuarioActivo(cambios) {
+  const actual = getUsuarioActivo();
+  if (!actual) return;
+  const actualizado = { ...actual, ...cambios };
+  localStorage.setItem(USER_KEY, JSON.stringify(actualizado));
+  window.dispatchEvent(new Event('sakura_auth_change'));
+}
+
 export function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);

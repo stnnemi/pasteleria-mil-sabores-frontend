@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import { api } from '../services/api';
+import { api, saveSession } from '../services/api';
+
 
 export function Registro() {
   const navigate = useNavigate();
@@ -49,19 +50,20 @@ export function Registro() {
   };
 
   const handleGoogleSuccess = async (credentialResponse) => {
-    setError('');
-    try {
-      const data = await api.loginGoogle(credentialResponse.credential);
-      const rol = data?.usuario?.rol;
-      if (rol === 'ADMINISTRADOR' || rol === 'VENDEDOR') {
-        navigate('/admin');
-      } else {
-        navigate('/');
-      }
-    } catch (err) {
-      setError(err.message || 'No se pudo completar el registro con Google.');
+  setError('');
+  try {
+    const data = await api.loginGoogle(credentialResponse.credential);
+    saveSession(data.token, data.usuario); // <-- Falta esta línea en Registro.jsx
+    const rol = data?.usuario?.rol;
+    if (rol === 'ADMINISTRADOR' || rol === 'VENDEDOR') {
+      navigate('/admin');
+    } else {
+      navigate('/');
     }
-  };
+  } catch (err) {
+    setError(err.message || 'No se pudo completar el registro con Google.');
+  }
+};
 
   const handleGoogleError = () => {
     setError('Error al conectar con Google. Intenta nuevamente.');
